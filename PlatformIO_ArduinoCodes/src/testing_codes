@@ -1,0 +1,214 @@
+// void loop() { // Use this loop for Leap Motion Implementation
+// // read until newline
+//   while (Serial.available()) {
+//     char c = (char)Serial.read();
+//     if (c == '\r') continue;
+//     if (c != '\n') {
+//       if (bi < BUF_LEN - 1) buf[bi++] = c;
+//       else bi = 0; // overflow, reset buffer
+//       continue;
+//     }
+
+//     // newline: terminate string
+//     buf[bi] = '\0';
+//     bi = 0;
+
+//     if (buf[0] == '\0') continue;           // empty line
+//     if (!(buf[0]=='H' && buf[1]==',')) {
+//       // Not our packet; ignore (or handle other message types)
+//       continue;
+//     }
+
+//     // --- Split by comma into tokens ---
+//     const char* fields[MAX_FIELDS];
+//     uint8_t nf = 0;
+//     fields[nf++] = buf + 2; // start after "H,"
+
+//     for (char* p = buf + 2; *p && nf < MAX_FIELDS; ++p) {
+//       if (*p == ',') {
+//         *p = '\0';
+//         fields[nf++] = p + 1;
+//       }
+//     }
+
+//     // Now fill variables by index if present.
+//     // Index mapping (0-based from after "H,"):
+//     //  0:t, 1:px, 2:py, 3:pz, 4:yaw, 5:pitch, 6:roll,
+//     // 7:grab, 8:pinch, 9:hands
+
+//     if (nf > 0)  parseUL(fields[0], t_ms);
+//     if (nf > 1)  px      = atof(fields[1]);
+//     if (nf > 2)  py      = atof(fields[2]);
+//     if (nf > 3)  pz      = atof(fields[3]);
+//     if (nf > 4)  yaw     = atof(fields[4]);
+//     if (nf > 5)  pitch   = atof(fields[5]);
+//     if (nf > 6)  roll    = atof(fields[6]);
+//     if (nf > 7) grab    = atof(fields[7]);
+//     if (nf > 8) pinch   = atof(fields[8]);
+//     if (nf > 9) hands   = atof(fields[9]);
+    
+
+//     // --- Example use: simple LED gate on palm height (py) ---
+//     digitalWrite(LED_PIN, (hands == 1) ? HIGH : LOW);
+
+//     // --- Optional debug: print a compact line (disable in production) ---
+//     // Serial.print("py="); Serial.print(py, 1);
+//     // Serial.print("  yaw="); Serial.print(yaw, 3);
+//     // Serial.print("  grab="); Serial.print(grab, 2);
+//     // Serial.print("  pinch="); Serial.print(pinch, 2);
+//     // Serial.print("  ext="); Serial.print(extCount);
+//     // Serial.print("  T/I/M/R/P="); Serial.print(fThumb); Serial.print('/');
+//     // Serial.print(fIndex); Serial.print('/'); Serial.print(fMiddle); Serial.print('/');
+//     // Serial.print(fRing); Serial.print('/'); Serial.println(fPinky);
+//   }
+// }
+
+
+
+
+
+
+
+
+  // joy_x_reading = analogRead(JOY_X);
+  // if(joy_x_reading > 900) q_target[0]+=1*M_PI/180;
+  // else if(joy_x_reading < 200) q_target[0]-=1*M_PI/180;
+  
+  
+  
+  //Serial.println();
+// }
+
+
+  // q_target[0] = 0;
+  // q_target[1] = 0*M_PI/180;
+  // q_target[2] = 0*M_PI/180;
+  // q_target[3] = 45*M_PI/180;
+  // q_target[4] = 30*M_PI/180;
+  // q_target[5] = 30*M_PI/180;
+
+
+
+///////////////////////////////////////////////////////////////////////////
+// Put these segments of codes in the end of void setup for testing
+
+// Move Robot from one config to target config
+//   q[0] = 30*M_PI/180; q[1] = 30*M_PI/180; q[2] = -45 *M_PI/180;
+//   q[3] = 50*M_PI/180; q[4] = 30*M_PI/180; q[5] = 90*M_PI/180;
+//   float target[6] = {100, 100, 300, M_PI/10, -M_PI/8, M_PI/6};
+//   int t = millis();
+//   goTo(target);
+//   t = millis() - t;
+
+//   Serial.println(t);
+//   for(int j=0; j<6; j++){
+//     Serial.print(q_target[j], 6);
+//     Serial.print(", ");
+//   }
+
+
+// Move robot for discrete small step v
+//   q[0] = 30*M_PI/180; q[1] = 30*M_PI/180; q[2] = -45 *M_PI/180;
+//   q[3] = 50*M_PI/180; q[4] = 30*M_PI/180; q[5] = 90*M_PI/180;
+//   float v[6] = {0.3, 0.2, 0.1, 0.1, 0.2, 0.3};
+//   for(int i=0; i<1;i++){
+//     movedX(q, v, q_target);
+//     for(int j=0; j<6; j++){
+//       Serial.print(q_target[j], 6);
+//       Serial.print(", ");
+//     }
+//     Serial.println();
+//   }
+
+
+
+// // Joy Stick Control Codes
+
+// void loop(){
+
+//   // Serial.println("Loop In");
+
+//   current_time = micros();
+
+//   joy_x_reading = analogRead(JOY_X);
+//   joy_y_reading = analogRead(JOY_Y);
+
+//   // if((joy_x_reading > JOY_LOWER_LIMIT) && (joy_x_reading < JOY_UPPER_LIMIT)) v[0] = 0.0;
+//   // else if(joy_x_reading > JOY_UPPER_LIMIT) v[0] = -dX_resolution;
+//   // else if(joy_x_reading < JOY_LOWER_LIMIT) v[0] = dX_resolution;
+  
+//   // if((joy_y_reading > JOY_LOWER_LIMIT) && (joy_y_reading < JOY_UPPER_LIMIT)) v[1] = 0.0;
+//   // else if(joy_y_reading > JOY_UPPER_LIMIT) v[1] = dX_resolution;
+//   // else if(joy_y_reading < JOY_LOWER_LIMIT) v[1] = -dX_resolution;
+
+//   // if((joy_x_reading > JOY_LOWER_LIMIT) && (joy_x_reading < JOY_UPPER_LIMIT)) v[2] = 0.0;
+//   // else if(joy_x_reading > JOY_UPPER_LIMIT) v[2] = -dX_resolution;
+//   // else if(joy_x_reading < JOY_LOWER_LIMIT) v[2] = dX_resolution;
+  
+//   // // Pitch
+//   // if((joy_y_reading > JOY_LOWER_LIMIT) && (joy_y_reading < JOY_UPPER_LIMIT)) v[4] = 0.0;
+//   // else if(joy_y_reading > JOY_UPPER_LIMIT) v[4] = rotation_resolution;
+//   // else if(joy_y_reading < JOY_LOWER_LIMIT) v[4] = -rotation_resolution;
+
+//   // // Roll
+//   // if((joy_x_reading > JOY_LOWER_LIMIT) && (joy_x_reading < JOY_UPPER_LIMIT)) v[3] = 0.0;
+//   // else if(joy_x_reading > JOY_UPPER_LIMIT) v[3] = -rotation_resolution;
+//   // else if(joy_x_reading < JOY_LOWER_LIMIT) v[3] = rotation_resolution;
+  
+//   // Yaw
+//   // if((joy_y_reading > JOY_LOWER_LIMIT) && (joy_y_reading < JOY_UPPER_LIMIT)) v[5] = 0.0;
+//   // else if(joy_y_reading > JOY_UPPER_LIMIT) v[5] = rotation_resolution;
+//   // else if(joy_y_reading < JOY_LOWER_LIMIT) v[5] = -rotation_resolution;
+
+//   // Serial.print("v_x: ");
+//   // Serial.print(v[0]);
+//   // Serial.println();
+
+//   // Serial.print("Current Joints: ");
+//   // for(int j=0; j<6; j++){
+//   //   Serial.print(q[j], 6);
+//   //   Serial.print(", ");
+//   // }
+//   // Serial.println();
+  
+
+//   movedX(q, v, q_target);
+
+//   // Serial.print("Target: ");
+//   // for(int j=0; j<6; j++){
+//   // Serial.print(q_target[j], 6);
+//   // Serial.print(", ");
+//   // }
+//   // Serial.println();
+
+//   // waitForPushButton();
+
+//   for(int i=0; i<3; i++ ) servo_error[i] = q_target[i+3] - q[i+3];
+//   for(int i=0; i<3; i++ ) stepper_error[i] = q_target[i] - q[i];
+//   while(norm3(stepper_error) > stepper_resolution || norm3(servo_error) > deg2rad(0.5)){
+//     current_time = micros();
+//     servoMapping();
+//     updateStepper();
+
+//     // Serial.print("Target: ");
+//     // for(int j=0; j<3; j++){
+//     // Serial.print(q_target[j], 9);
+//     // Serial.print(", ");
+//     // }
+
+//     // Serial.print(", Current Joints: ");
+//     // for(int j=0; j<6; j++){
+//     // Serial.print(q[j], 9);
+//     // Serial.print(", ");
+//     // }
+//     // Serial.print(norm3(stepper_error), 10);
+//     // Serial.print("\t");
+//     // Serial.println(norm3(servo_error), 10);
+
+//     for(int i=0; i<3; i++ ) servo_error[i] = q_target[i+3] - q[i+3];
+//     for(int i=0; i<3; i++ ) stepper_error[i] = q_target[i] - q[i];
+
+//     // Serial.println();
+    
+//   }
+// }

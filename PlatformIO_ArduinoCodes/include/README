@@ -1,0 +1,14 @@
+Last Updated on 12/12/2025
+
+This project is from MAE 494 Group 1 of Fall 2025 academic semester
+Team members are
+Thiha Zaw,          thihazaw@buffalo.edu, thihazaw.wj@gmail.com
+Katelyn Churakos,   kmchurak@buffalo.edu
+Thaw Dar San,       thawdars@buffalo.edu
+MD Hossain,         mphossai@buffalo.edu
+
+To run the robot, upload the main.cpp on Arduino Mega. 
+Necessary Pin connections can be obtained from "stepper_initiation.cpp", "servo_control.cpp", and also inside the "main.cpp" files.
+When the files are uploaded, the blue LED light will be blinking and the robot will be waiting for the user to push the limit switch of the second joint. After pushing that switch, the robot will calibrate its stepper motors and set their absolute initial positions determined by their corresponding limit switches. After this is done, the blue LED light will be again blinking and the user need to push the limit switch of the second joint again to start the void loop and to execute the rest of the program. Currently, in the void loop, the robot was told to do simple pick and place task between two predetermined points.
+
+Leap Motion Controller can also be implemented, and to do so, delete everything from the "main.cpp" and copy and paste everyting from "leap_motion_main.cpp" into "main.cpp". Then, upload and run the program. In the beginning, the robot will still need to calibrate its stepper joints and whenever the blue LED is blinking, push the limit switich of the second joint. In this program, user can control the robot's end-effector to move linearly in x, y, z directions as well as control its yaw, pitch, and roll orientation based on the gesture inputs to the Leap Motion Controller.
